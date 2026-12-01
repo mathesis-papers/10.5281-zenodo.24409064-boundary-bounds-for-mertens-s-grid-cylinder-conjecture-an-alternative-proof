@@ -22,9 +22,9 @@
   "sha256": {
     "CHANGELOG.md": "3d2ef959a1d23582c9961651a88150feaa4dd29e8f854883567db61e44abbac1",
     "CITATION.cff": "d969bdeaea193fe39480c1fd6a141f25287e773227ed5ff8e6bb8b3f6ed17443",
-    "CONTRIBUTING.md": "fafd66e63160b2a88f433af56d2af2b0f7bf6ed2fd417d46b54446ce07c627ff",
+    "CONTRIBUTING.md": "8ed3b77e4a766e844a7ee8fbcacf28b433ac5de67ea525d2d39fd0c434b31476",
     "LICENSES/CC-BY-4.0.txt": "58230517b7895aa219ff46a6ed63e67057a1582fb9ea054b16728a8c13525650",
-    "README.md": "71442c4e0e783219b92f63a3ba3c32bf26f3b998658e58b59176f1ff2a33548b",
+    "README.md": "56db8197f982ec9f079846b126e8c3bd783c0ae092a3673463471adc7af23c8c",
     "formalization/nodes.json": "6b30118a38474216dc6c62e2ddc37889e104ea8931fb42542a95000a5eea8b0c",
     "manuscript/mertens-grid-cylinder-v3/README.md": "ca23fd981047ac2bae79df5f0bf05af6a336a074e08024bfade706c429925b63",
     "manuscript/mertens-grid-cylinder-v3/SHA256SUMS": "f3f91ce7dd0cc412e6bbc5400704f0faf00c4a49cfdd1bb16c9f39b69c0ba738",
@@ -38,5 +38,5 @@
     "paper.pdf": "f70177131a3b0228ebc7012fafd24501506461cfc62bea1f9a16b05a5f8b16aa",
     "source.archive": "2e4c03c27770461dddd27b5c4b44951b3bd5d7b8c0f6409d568591d3195639da"
   },
-  "snapshot_identity": "db479ed3ff9cdfe26dc459e680317d5892f6a160f00123e5864f9334f4caf14a"
+  "snapshot_identity": "5bb6c161da80ad085c6428c8af9b0ed14b4caad929d1bf0c2f10ed854c9d35c8"
 }
