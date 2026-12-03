@@ -1,0 +1,280 @@
+     Boundary bounds for Mertens’s grid–cylinder conjecture:
+              an alternative proof and extensions
+                       Haobo Ma                             Wenlin Zhang
+              ChronoAI Pte Ltd, Singapore           National University of Singapore
+                                                     ChronoAI Pte Ltd, Singapore
+
+                                      12 November 2026
+
+
+                                            Abstract
+         We give a ﬁnite-boundary alternative proof of Mertens’s grid–cylinder growth equality
+     (2024, Section 5, page 19, after equation (22)), which already follows from Gangloﬀ and
+     Talon’s grid results (2019/2020). The per-vertex counts have the same unrestricted joint
+     limit as both side lengths tend to inﬁnity. An injective boundary repair gives the ﬁnite
+     comparison gm,n ≤ cm,n ≤ 4n gm,n . A block argument proves existence of the grid limit
+     and gives an explicit ﬁnite-rectangle error bound. The same boundary comparison also
+     yields the common torus limit. Further corollaries give strip error bounds and extend
+     the comparison to domination polynomials at every positive activity, including the king
+     graph.
+
+
+1    The question and its scope
+Mertens [3, Section 5, p. 19, after (22)] conjectures that the grid and cylinder growth constants
+agree: “these two growth rates are in fact equal.” We give a ﬁnite comparison uniformly over
+rectangles of arbitrarily varying aspect ratio. The equality is already a consequence of Gangloﬀ
+and Talon [1, Lemma 4 and Theorem 1], as explained below; our focus is an explicit same-size
+estimate and its extensions.
+    A set S of vertices of a ﬁnite simple graph dominates the graph if each vertex is in S or
+has a neighbor in S. Write d(H) for the number of all dominating subsets of H, counting
+labelled subsets without quotienting by symmetries. Let Pm be the path on {0, . . . , m − 1},
+and let Cm , for m ≥ 3, be the cycle obtained by adding the edge between its endpoints. On
+the common vertex set {0, . . . , m − 1} × {0, . . . , n − 1} put
+
+                         gm,n = d(Pm □ Pn ),        cm,n = d(Cm □ Pn ).
+
+Here □ denotes the Cartesian product: an edge changes exactly one coordinate along an edge
+of its factor. All grid dimensions are positive; the cylinder requires m ≥ 3. Natural logarithms
+are used throughout.
+     For clarity, let Nm,n count restrictions to an m × n rectangle of dominating conﬁgura-
+tions on the inﬁnite square grid. Periodically repeating a torus dominating set makes such a
+conﬁguration. Conversely, surrounding a restriction by a fully selected frame dominates the
+enlarged rectangle and retains the restriction. Thus, for m, n ≥ 3,
+
+               gm,n ≤ cm,n ≤ tm,n ≤ Nm,n ≤ gm+2,n+2 ,          tm,n = d(Cm □Cn ).
+
+The ﬁnal inequality is the selected-frame construction of [1, Lemma 4, p. 91]; its Theorem 1
+gives the joint grid limit. Since (m + 2)(n + 2)/(mn) → 1, the same common limit follows
+
+                                                1
+for cylinders and tori. This is a consequence of that earlier work, rather than an explicit
+grid–cylinder statement there. The grid limit is also stated by Mertens in (15)–(17), and the
+torus–cylinder equality is his conclusion on p. 19. Talon [2, Lemmas 3.6–3.7, pp. 62–63] also
+explicitly treats dimensions tending to inﬁnity at diﬀerent speeds. The next proof gives a
+same-size bound without the added frame.
+
+Theorem 1. There is a number µ ∈ [1, 2] such that
+
+                              lim g 1/(mn) = lim cm,n
+                                                  1/(mn)
+                                                         = µ.
+                             m,n→∞ m,n      m,n→∞
+
+These are unrestricted joint limits: for every ε > 0 there is N ≥ 3 such that both expressions
+diﬀer from µ by less than ε whenever m, n ≥ N . Moreover,
+
+                          gm,n ≤ cm,n ≤ 4n gm,n      (m ≥ 3, n ≥ 1).                        (1)
+
+
+2    Two injections
+Adding edges preserves every dominating set, so d(G) ≤ d(H) whenever G ⊆ H have the
+same vertex set. The reverse comparison can be bounded by the vertices incident to the extra
+edges.
+
+Lemma 2 (Boundary repair). Let G, H be graphs on the same ﬁnite vertex set V . Suppose
+B ⊆ V has the property that every H-edge incident to a vertex outside B is a G-edge. Then
+
+                                      d(H) ≤ 2|B| d(G).
+
+Proof. If S dominates H, then S ∪ B dominates G. Vertices in B are selected, and a vertex
+outside B retains any neighbor that dominated it. The map
+
+                                    S 7−→ (S ∪ B, S ∩ B)
+
+takes values in the dominating sets of G times the subsets of B. It is injective: the ﬁrst
+coordinate determines S \ B, and the second determines S ∩ B. Counting these pairs proves
+the bound.
+
+    For the cylinder and grid, take B to be the two endpoint columns, of size 2n. Outside
+these columns the graphs have identical neighbors. Edge inclusion and Lemma 2 give (1),
+including m = 3 and n = 1.
+
+Lemma 3 (Block injection). For all positive integers a, b, M, N ,
+                                               bM/acbN/bc
+                                     gM,N ≥ ga,b            .                               (2)
+
+Proof. Place q = bM/ac by p = bN/bc disjoint a × b rectangular blocks in the larger grid.
+Choose a dominating set in each block independently and select every vertex outside the
+blocks. Each block vertex is dominated inside its block, and every remaining vertex is selected.
+The choices can be recovered by restricting to each block, so the construction is injective.
+Edges between blocks cannot destroy domination. The construction also applies when q or p
+is zero, yielding the full vertex set.
+
+
+
+
+                                               2
+3    The joint limit and a ﬁnite-size estimate
+Deﬁne
+                                       log gm,n
+                              fm,n =            ,           h = sup fa,b .
+                                         mn           a,b≥1
+The full vertex set dominates, and there are 2 mn subsets altogether.           Thus 0 ≤ fm,n ≤ log 2
+and 0 ≤ h ≤ log 2. For ﬁxed a, b, Lemma 3 gives
+                                          abM/ac bbN/bc
+                                 fM,N ≥                  fa,b .
+                                             M      N
+Both fractions tend to one as M, N tend jointly to inﬁnity. Consequently lim inf fM,N ≥ fa,b
+for every a, b, hence lim inf fM,N ≥ h. Since fM,N ≤ h, the joint limit is h. Equivalently, one
+can ﬁrst choose a block with rate within a prescribed error of h and then choose both larger
+dimensions so that its covered area fraction is suﬃciently close to one; this gives a single
+common threshold on the two dimensions.
+    Taking logarithms of (1) yields
+                                     log cm,n          2 log 2
+                                0≤            − fm,n ≤         .                         (3)
+                                       mn                 m
+The right side tends to zero at every joint approach to inﬁnity. Exponentiation proves Theo-
+rem 1, with µ = eh .
+Corollary 4. Every positive rectangle gives the rigorous enclosure
+                                                              (         )
+                                                      1 1
+                               0 ≤ h − fa,b ≤ 2 log 2  +  .                                       (4)
+                                                      a b
+Proof. Partition the qa × pb grid into qp blocks of size a × b, and delete all edges between
+                                                   qp
+blocks to obtain a disjoint union G. Its count is ga,b . Let B consist of both columns adjoining
+each vertical cut and both rows adjoining each horizontal cut. Repeated rows or columns are
+counted only once, so
+                                |B| ≤ 2(q − 1)pb + 2(p − 1)qa.
+Every deleted edge has both endpoints in B. Boundary repair gives
+                                                        (                   )
+                                                            q−1 p−1
+                           fqa,pb ≤ fa,b + 2 log 2              +    .
+                                                             qa   pb
+Let q, p tend to inﬁnity and use the joint grid limit. The other inequality follows from the
+deﬁnition of h.
+
+Corollary 5. For m, n ≥ 3, put tm,n = d(Cm □ Cn ). Then
+             gm,n ≤ cm,n ≤ tm,n ≤ 4m cm,n ≤ 4m+n gm,n ,                  lim t1/(mn) = µ.
+                                                                        m,n→∞ m,n
+
+Proof. The ﬁrst two inequalities follow by adding edges. For the next one, apply boundary
+repair to the torus and cylinder with B the two endpoint rows, of size 2m. The logarithmic
+diﬀerence between torus and grid is at most 2 log 2(1/m+1/n), which tends to zero jointly.
+
+Corollary 6. For each ﬁxed m ≥ 1, the limit hm = limn→∞ log gm,n /(mn) exists and
+                                                            2 log 2
+                                     0 ≤ h − hm ≤                   .
+                                                               m
+For m ≥ 3 the cylinder strip limit h̄m exists, the torus has the same strip limit, and
+                                                    2 log 2
+                                   hm ≤ h̄m ≤ hm +          .
+                                                       m
+In particular both strip limits converge to h as m → ∞.
+
+                                                    3
+Proof. For either the grid or cylinder of ﬁxed width m, concatenating two dominating sets
+gives an injection, so its logarithmic count an is superadditive. To see convergence directly,
+ﬁx b, write n = qb + r with 0 ≤ r < b, and ﬁll the last r columns. Then an ≥ qab . Since
+0 ≤ an ≤ mn log 2, this proves lim an /n = supb ab /b. Letting n → ∞ in (4) gives the ﬁrst
+estimate; taking the same limit in (3) gives the second. For the torus use cm,n ≤ tm,n ≤
+4m cm,n : the logarithmic discrepancy per vertex is at most 2 log 2/n. These facts reprove the
+strip conclusions in Mertens (17) and on p. 19, and give an explicit error bound.
+
+
+4    Positive activities and the king graph
+                       ∑
+For z > 0, let ZH (z) = S dominates H z |S| and set κz = 1+z −1 . The preceding repair injection
+gives the weighted bound
+                                     ZH (z) ≤ κ|B|
+                                                 z ZG (z).                                   (5)
+Indeed, with T = S ∪ B and U = S ∩ B, z |S| = z |T | z |U |−|B| . Summing over the image of the
+                                                                                      |B|
+injection, and then over all pairs (T, U ), multiplies ZG (z) by z −|B| (1 + z)|B| = κz .
+Corollary 7. Fix z > 0 and either the Cartesian grid family or the king graph family Pm ⊠
+Pn . Within the chosen family, the free rectangles, their one-direction periodic versions, and
+their two-direction periodic versions have a common joint logarithmic rate h(z), depending
+on the family. The king adjacency means that distinct vertices diﬀer by at most one in each
+coordinate; periodic versions use the corresponding cyclic coordinate distance. If Fa,b (z) =
+log Za,b (z)/(ab) for free rectangles, then
+                                                                           (       )
+                                                                               1 1
+               h(z) = sup Fa,b (z),       0 ≤ h(z) − Fa,b (z) ≤ 2 log κz        +  .              (6)
+                      a,b≥1                                                    a b
+                                                                      2(m+n)
+The ﬁnite periodic/free ratios are at most κ2n
+                                            z for one seam and κz                for two seams.
+Proof. Put A = M N , k = bM/acbN/bc and θ = kab/A. Block choices and the selected
+leftover vertices give
+
+             ZM,N (z) ≥ Za,b (z)k z A−kab ,     FM,N (z) ≥ θFa,b (z) + (1 − θ) log z.
+
+The bounds z A ≤ ZM,N (z) ≤ (1 + z)A ensure that the supremum of all Fa,b (z) is ﬁnite. As
+M, N → ∞, θ → 1; the same supremum argument as before proves the joint free limit. For
+an exact tiling, every deleted Cartesian or diagonal king edge has both endpoints in the two
+rows or columns adjacent to a cut. Apply (5) to those vertices and let the numbers of blocks
+tend to inﬁnity. This gives (6). All extra periodic edges likewise have both endpoints in the
+seam columns or rows, so the same repair gives the stated ratios and common limits. Periodic
+dimensions are at least three. The block and repair arguments use only the stated adjacencies,
+so they apply to both families.
+
+    At z = 1 this includes existence and ﬁnite-rectangle enclosures for the king-graph rate
+mentioned after Mertens (17). It does not certify the ten decimal digits conjectured after
+(24), or the power-series extrapolation assumed in (20). In particular the O(1/m) strip bound
+establishes a rate bound, not a limiting ﬁrst-order coeﬃcient as suggested in (19).
+
+
+5    Coverage and mathematical evidence
+The common torus–cylinder constant is already described by Mertens [3, p. 19] using transfer
+matrices. Corollary 5 provides a direct ﬁnite-size comparison. Table 1 records the nearby
+statements in the same source.
+
+                                                 4
+ Source item in Mertens (2024)                    Coverage
+ Section 5, (15)–(17): grid growth                Reproved; prior proof Gangloﬀ–Talon (2019/2020),
+                                                  Theorem 1; also Mertens (2024).
+ Section 5, (17), and following sentence: strip   Reproved; prior statement Mertens (2024). Corol-
+ limits and king growth                           laries 6 and 7 give quantitative extensions.
+ Section 5, p. 19, after (22): grid–cylinder      Reproved; consequence of prior results of Gangloﬀ–
+ equality                                         Talon (2019/2020). Theorem 1 and (1) give a same-
+                                                  size bound.
+ Section 5, p. 19: torus–cylinder equality        Reproved; prior proof Mertens (2024). Corollaries 5
+                                                  and 6 give ﬁnite, joint, and strip bounds.
+ Section 5, (18)–(22): ratio convergence,         Not covered as stated; the weaker O(1/m) strip error
+ ﬁrst-order behavior, series and numerical es-    is proved.
+ timates
+ Section 5, after (24): ten digits for king       Not covered; the king-graph numerical conjecture is
+ graphs                                           separate.
+ Section 4 and Appendix B: exact polynomi-        Not covered in general. The accompanying ﬁnite
+ als and minimum-set counts; Appendix A:          checks include small domination polynomials.
+ signature counts
+ Positive-activity and periodic king exten-       Not posed; proved in Corollary 7.
+ sions
+ OEIS A218354 and A218663: empirical              Not covered; strip growth existence does not identify
+ ﬁxed-width recurrences                           those recurrences.
+
+               Table 1: Statements near the posing paragraph and their scope.
+
+
+    The pinned Lean ﬁle MertensGridGrowth.lean contains declarations finite_seam_bound,
+tiling_count, and result, respectively for (1) with m ≥ 3, (2), and the unrestricted joint
+grid–cylinder conclusion. The same revision’s DominatingSetAverage.lean deﬁnes domSets
+as all ordinary dominating subsets, supplying the counting deﬁnition used by those dec-
+larations. The entropy, torus, strip, positive-activity, and king-graph extensions are written
+proofs. The accompanying verify.py independently enumerates dominating subsets on small
+grids, cylinders, tori, and king graphs, checks repair injections, and tests weighted block and
+cut inequalities at z = 1/2, 1, 2 using exact rational arithmetic. Its range is 1 ≤ m, n ≤ 6 and
+mn ≤ 16, with periodic dimensions at least three. These ﬁnite checks concern the combina-
+torial constructions; the all-size limits follow from the proofs above.
+
+
+References
+[1] S. Gangloﬀ and A. Talon, Asymptotic growth rate of square grids dominating sets:
+    a symbolic dynamics approach, Theoretical Computer Science 821 (2020), 87–101.
+    doi:10.1016/j.tcs.2020.03.006. First released 25 June 2019 as arXiv:1906.10779.
+
+[2] A. Talon, Intensive use of computing resources for dominations in grids and other combi-
+    natorial problems, doctoral thesis, Université de Lyon, 2019. Public preprint released 26
+    February 2020: arXiv:2002.11615.
+
+[3] S. Mertens, Domination polynomials of the grid, the cylinder, the torus, and the king
+    graph, Journal of Integer Sequences 27 (2024), Article 24.7.6. Full text.
+
+© 2026 Haobo Ma and Wenlin Zhang. Licensed under Creative Commons Attribution 4.0 International
+(CC BY 4.0).
+
+
+
+
+                                                    5
+
